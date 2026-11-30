@@ -210,7 +210,7 @@ export function getProfilePageSchema(
 
 function getProjectMentionsSchema(project: Project) {
 	return project.mentions?.map(({ title, url, publisher, preview }) => ({
-		"@type": "SocialMediaPosting",
+		"@type": "CreativeWork",
 		name: title,
 		url,
 		description: preview ?? project.mentionsSummary,
