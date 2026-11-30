@@ -1,4 +1,4 @@
-import { getProjectSlug, profile, staticRoutes } from "@portfolio/data";
+import { getProjectSlug, profile, projectsUpdatedAt, staticRoutes } from "@portfolio/data";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,13 +7,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	const staticRouteUrls: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
 		url: route.path.startsWith("http") ? route.path : `${baseUrl}${route.path}`,
-		lastModified,
+		lastModified: route.path === "/projects" ? projectsUpdatedAt : lastModified,
 	}));
 
 	const projectUrls: MetadataRoute.Sitemap = profile.projects.map((p) => ({
 		url: `${baseUrl}/projects/${getProjectSlug(p.title)}`,
-		lastModified,
+		lastModified: p.lastModified ?? lastModified,
 	}));
 
-	return [{ url: baseUrl, lastModified }, ...staticRouteUrls, ...projectUrls];
+	return [{ url: baseUrl, lastModified: projectsUpdatedAt }, ...staticRouteUrls, ...projectUrls];
 }

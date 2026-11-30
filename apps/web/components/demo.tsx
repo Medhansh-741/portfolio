@@ -7,7 +7,7 @@ import { responsiveImage } from "@/lib/images";
 import { Icon } from "./icon";
 
 // Real widths of the demo thumbnails in /public/videos (their 480/720px copies sit alongside).
-const THUMB_WIDTH: Record<string, number> = { ecoaudit: 960, jansamadhan: 1904, nyayaai: 1902 };
+const THUMB_WIDTH: Record<string, number> = { ecoaudit: 960, jansamadhan: 1904, nyayaai: 1902, twig: 960 };
 
 /**
  * Project demo: a thumbnail link to YouTube that swaps itself for an embedded player on a plain click.

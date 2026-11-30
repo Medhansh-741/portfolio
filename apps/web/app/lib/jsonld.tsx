@@ -246,6 +246,7 @@ export function getProjectsCollectionSchema() {
 							position: index + 1,
 							item: {
 								"@type": "SoftwareApplication",
+								"@id": proj.caseStudy?.softwareId,
 								name: proj.title,
 								description: proj.description,
 								applicationCategory: proj.applicationCategory ?? "AI / Machine Learning Application",
@@ -310,6 +311,8 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 				"@id": `${pageUrl}/#webpage`,
 				url: pageUrl,
 				name: project.seoTitle,
+				dateModified: project.lastModified,
+				author: project.caseStudy ? { "@id": PERSON_ID } : undefined,
 				description: project.description,
 				primaryImageOfPage: {
 					"@type": "ImageObject",
@@ -322,7 +325,7 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 				},
 				mainEntity: {
 					"@type": "SoftwareApplication",
-					"@id": `${pageUrl}/#software`,
+					"@id": project.caseStudy?.softwareId ?? `${pageUrl}/#software`,
 					name: project.title,
 					description: project.description,
 					applicationCategory: project.applicationCategory ?? "AI / Machine Learning Application",
@@ -334,11 +337,13 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 					[project.collaborative ? "contributor" : "author"]: {
 						"@id": PERSON_ID,
 					},
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
+					...(!project.caseStudy && {
+						offers: {
+							"@type": "Offer",
+							price: "0",
+							priceCurrency: "USD",
+						},
+					}),
 				},
 			},
 			getBreadcrumbSchema([

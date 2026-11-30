@@ -223,6 +223,37 @@ export const profile = {
 	],
 	projects: [
 		{
+			title: "Twig",
+			subtitle: "Website A/B Testing from Chat",
+			seoTitle: "Twig: Flagsmith A/B Testing from Chat",
+			period: "Nov 2026",
+			lastModified: "2026-11-30",
+			description:
+				"Twig brings website A/B testing to the messaging apps teams already use. From WhatsApp, Slack, Discord, or Twig's web chat, anyone on the team can describe a change, review a preview, approve a Flagsmith test, and ask what the results mean. You can test changes on connected Shopify stores, WordPress sites, or websites linked through Git. I co-built Twig for the WeMakeDevs and Flagsmith Toggle Wars hackathon, working on sign-in, the web app, and the experiment workflow.",
+			tech: ["Next.js", "FastAPI", "Flagsmith Experimentation"],
+			highlights: [
+				"Experiment workflow: Built the Flagsmith setup and results flow. The team reviews a preview and chooses what to measure before approving the test, then separately approves the rollout.",
+				"Results you can question: Turned Flagsmith results into a fact sheet with conversion rates, uncertainty, and guardrail metrics. Twig checks the numbers it quotes and flags questions the experiment cannot answer.",
+				"End-to-end demo: Tested a shorter signup form with simulated visitors. The team followed the run from preview through results and rollout. The demo shows the workflow and does not establish a real-world conversion lift.",
+			],
+			caseStudy: { softwareId: "https://twig.vertexfold.com/#twig" },
+			collaborative: true,
+			applicationCategory: "BusinessApplication",
+			links: {
+				live: "https://twig.vertexfold.com/twig",
+				github: "https://github.com/prx-my/laughing-engine",
+				demo: "https://www.youtube.com/watch?v=EAdA-rVB0zY",
+			},
+			mentions: [
+				{
+					title: "Twig engineering write-up on DEV",
+					preview: "Prakhar Gupta’s walkthrough of the experiment and the team’s contributions.",
+					url: "https://dev.to/prxmy/we-built-an-ab-testing-agent-you-can-text-and-taught-it-not-to-overclaim-5fk2",
+					publisher: { name: "Prakhar Gupta", type: "Person" },
+				},
+			] as ProjectMention[],
+		},
+		{
 			title: "Ecoaudit",
 			subtitle: "Software Sustainability Auditor",
 			seoTitle: "EcoAudit: Local Software Sustainability Auditor",
@@ -356,6 +387,11 @@ export function getExperienceCompanies(): string {
 
 export type Project = (typeof profile)["projects"][number];
 
+export const projectsUpdatedAt = profile.projects.reduce(
+	(latest, project) => project.lastModified && project.lastModified > latest ? project.lastModified : latest,
+	profile.contentUpdatedAt,
+);
+
 /**
  * Canonical helper to derive consistent project URL slugs from titles.
  */
@@ -377,7 +413,7 @@ export const staticRoutes: NavRoute[] = [
 		name: "Projects",
 		path: "/projects",
 		description:
-			"Explore Medhansh Kapoor’s work on JanSamadhan, NyayaAI, and Ecoaudit.",
+			`Explore ${profile.name}’s engineering work, including ${profile.projects.map((project) => project.title).join(", ")}.`,
 	},
 	{
 		name: "Experience",

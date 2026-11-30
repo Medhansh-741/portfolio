@@ -2,6 +2,7 @@ import {
 	getDisambiguatingDescription,
 	getProjectSlug,
 	profile,
+	projectsUpdatedAt,
 } from "@portfolio/data";
 
 export function generateDynamicFaqs(): { question: string; answer: string }[] {
@@ -94,7 +95,7 @@ export function generateLlmsIndex(): string {
 	];
 
 	lines.push(`# ${profile.name}`);
-	lines.push(`Last updated: ${profile.contentUpdatedAt}`);
+	lines.push(`Last updated: ${projectsUpdatedAt}`);
 	lines.push(``);
 	lines.push(
 		`> AI/ML engineer and full-stack developer based in ${profile.location}.`,
@@ -155,7 +156,7 @@ export function generateLlmsText(): string {
 
 	// 1. Header & Quick Identification
 	sections.push(`# ${profile.name}`);
-	sections.push(`Last updated: ${profile.contentUpdatedAt}\n`);
+	sections.push(`Last updated: ${projectsUpdatedAt}\n`);
 	sections.push(`> ${profile.tagline} | Location: ${profile.location}\n`);
 
 	// 2. Agent Search API (first, so agents find the endpoint immediately)

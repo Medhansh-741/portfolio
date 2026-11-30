@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 };
 
 const homeTitle = `${profile.name} | ${profile.tagline.replace(" | ", " & ")}`;
-const homeDescription = `Portfolio of ${profile.name}, an AI/ML engineer and full-stack developer in ${profile.location}. Explore EcoAudit, JanSamadhan, NyayaAI, and his engineering experience.`;
+const homeDescription = `Portfolio of ${profile.name}, an AI/ML engineer and full-stack developer in ${profile.location}. Explore ${profile.projects.map((project) => project.title).join(", ")} and his engineering experience.`;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),

@@ -28,7 +28,15 @@ export function ProjectCard({ project, detailed = false, lazyDemo }: { project: 
 				</div>
 			</div>
 			<Demo project={project} loading={lazyDemo ? "lazy" : undefined} />
-			<p>{project.description}</p>
+			<p>
+				{project.description}
+				{detailed && project.caseStudy && (
+					<>
+						{" "}
+						<a className="underline hover:bg-hover" href={project.links.live}>Official {project.title} project page</a>
+					</>
+				)}
+			</p>
 			{announcement && project.mentionsSummary && (
 				<p>
 					{project.mentionsSummary}{" "}

@@ -1,4 +1,4 @@
-import { getProjectSlug, profile, staticRoutes } from "@portfolio/data";
+import { getProjectSlug, profile, projectsUpdatedAt, staticRoutes } from "@portfolio/data";
 
 const BASE_URL = "https://medhanshk.me";
 
@@ -23,6 +23,7 @@ interface FeedItem {
 	link: string;
 	description: string;
 	guid: string;
+	lastModified?: string;
 }
 
 /**
@@ -30,7 +31,7 @@ interface FeedItem {
  * Gives crawlers and readers a single dated list of what exists and when it last changed.
  */
 export async function GET() {
-	const lastBuildDate = toRfc822(profile.contentUpdatedAt);
+	const lastBuildDate = toRfc822(projectsUpdatedAt);
 
 	const items: FeedItem[] = [
 		{
@@ -38,6 +39,7 @@ export async function GET() {
 			link: BASE_URL,
 			description: profile.intro,
 			guid: BASE_URL,
+			lastModified: projectsUpdatedAt,
 		},
 		...staticRoutes
 			.filter((route) => !route.path.endsWith(".pdf"))
@@ -47,6 +49,7 @@ export async function GET() {
 					? route.path
 					: `${BASE_URL}${route.path}`,
 				description: route.description,
+				lastModified: route.path === "/projects" ? projectsUpdatedAt : undefined,
 				guid: route.path.startsWith("http")
 					? route.path
 					: `${BASE_URL}${route.path}`,
@@ -55,6 +58,7 @@ export async function GET() {
 			title: `${project.title} — ${project.subtitle}`,
 			link: `${BASE_URL}/projects/${getProjectSlug(project.title)}`,
 			description: project.description,
+			lastModified: project.lastModified,
 			guid: `${BASE_URL}/projects/${getProjectSlug(project.title)}`,
 		})),
 	];
@@ -65,7 +69,7 @@ export async function GET() {
       <title>${escapeXml(item.title)}</title>
       <link>${escapeXml(item.link)}</link>
       <guid isPermaLink="true">${escapeXml(item.guid)}</guid>
-      <pubDate>${lastBuildDate}</pubDate>
+      <pubDate>${toRfc822(item.lastModified ?? profile.contentUpdatedAt)}</pubDate>
       <description>${escapeXml(item.description)}</description>
     </item>`,
 		)
