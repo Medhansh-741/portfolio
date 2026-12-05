@@ -75,11 +75,19 @@ type GraphPull = {
 	repository: { nameWithOwner: string; stargazerCount: number; owner: { avatarUrl: string } };
 };
 
-const repoFilter = UPSTREAM.map(({ repo }) => `repo:${repo}`).join(" ");
+type GraphResponse = {
+	data?: {
+		pulls?: { pageInfo?: { hasNextPage: boolean; endCursor: string | null }; nodes?: GraphPull[] };
+		reviews?: { issueCount: number };
+	};
+};
+
+const repoFilter =UPSTREAM.map(({ repo }) => `repo:${repo}`).join(" ");
 
 const QUERY = `
-	query($pulls: String!, $reviews: String!) {
-		pulls: search(query: $pulls, type: ISSUE, first: 100) {
+	query($pulls: String!, $reviews: String!, $after: String) {
+		pulls: search(query: $pulls, type: ISSUE, first: 100, after: $after) {
+			pageInfo { hasNextPage endCursor }
 			nodes {
 				... on PullRequest {
 					number title url state createdAt mergedAt additions deletions changedFiles
@@ -97,22 +105,33 @@ export async function getOpenSourceStats(): Promise<OpenSourceStats | null> {
 	if (!token) return null; // GitHub's GraphQL API requires a token
 
 	try {
-		const res = await fetch("https://api.github.com/graphql", {
-			method: "POST",
-			headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "Portfolio-App" },
-			body: JSON.stringify({
-				query: QUERY,
-				variables: {
-					pulls: `is:pr author:${AUTHOR} ${repoFilter}`,
-					reviews: `is:pr reviewed-by:${AUTHOR} -author:${AUTHOR} ${repoFilter}`,
-				},
-			}),
-			next: { revalidate: 3600 }, // 1 hour, same as the contribution graph
-		});
-		if (!res.ok) return null;
-		const json = await res.json();
-		const nodes: GraphPull[] = json?.data?.pulls?.nodes ?? [];
-		const reviews: number = json?.data?.reviews?.issueCount ?? 0;
+		// GitHub search returns at most 100 per page (and 1000 in total), so walk the pages.
+		const nodes: GraphPull[] = [];
+		let reviews = 0;
+		let after: string | null = null;
+		for (let page = 0; page < 10; page++) {
+			const res: Response = await fetch("https://api.github.com/graphql", {
+				method: "POST",
+				headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "Portfolio-App" },
+				body: JSON.stringify({
+					query: QUERY,
+					variables: {
+						pulls: `is:pr author:${AUTHOR} ${repoFilter}`,
+						reviews: `is:pr reviewed-by:${AUTHOR} -author:${AUTHOR} ${repoFilter}`,
+						after,
+					},
+				}),
+				next: { revalidate: 300 }, // 5 minutes
+			});
+			if (!res.ok) return null; // a missing page would undercount, so show the fallback instead
+			const json: GraphResponse = await res.json();
+			const pulls = json?.data?.pulls;
+			if (!pulls) return null;
+			nodes.push(...(pulls.nodes ?? []));
+			if (page === 0) reviews = json?.data?.reviews?.issueCount ?? 0;
+			if (!pulls.pageInfo?.hasNextPage) break;
+			after = pulls.pageInfo.endCursor;
+		}
 		return summarise(nodes, reviews);
 	} catch {
 		return null;

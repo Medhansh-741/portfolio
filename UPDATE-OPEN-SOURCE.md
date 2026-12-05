@@ -1,7 +1,7 @@
 
 # Update open source from GitHub
 
-PR counts, states, stars, logos and "latest merge" already refresh by themselves (GitHub fetch, every 6h).
+PR counts, states, stars, logos and "latest merge" already refresh by themselves (GitHub fetch, every 5 min).
 Only two things are manual, both in `app/lib/open-source.ts`:
 
 1. **`UPSTREAM`**: which repos count. Add new upstream projects here.
