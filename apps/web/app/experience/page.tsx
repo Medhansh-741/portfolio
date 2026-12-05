@@ -44,10 +44,11 @@ export default function ExperiencePage() {
 			<Shell page="experience">
 				<h1 className="mb-4">Experience</h1>
 				<div className="grid grid-cols-[minmax(0,1fr)] gap-[0.875rem]">
-					{profile.experience.map(({ company, role, period, summary, offerLetter, completionLetter }) => (
+					{profile.experience.map(({ company, anchor, role, period, summary, offerLetter, completionLetter }) => (
 						<article
 							key={company}
-							className="grid grid-cols-[minmax(0,1fr)] gap-[0.65rem] border border-line p-[clamp(0.75rem,4vw,1rem)] text-[0.9375rem] [overflow-wrap:anywhere]"
+							id={anchor}
+							className="grid scroll-mt-4 grid-cols-[minmax(0,1fr)] gap-[0.65rem] border border-line p-[clamp(0.75rem,4vw,1rem)] text-[0.9375rem] [overflow-wrap:anywhere]"
 						>
 							<div>
 								<h2>{company}</h2>

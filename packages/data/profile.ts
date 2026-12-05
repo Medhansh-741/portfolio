@@ -22,8 +22,9 @@ type Achievement = {
 const achievements: readonly Achievement[] = [
 	{
 		title: "First Prize at Claude Impact Lab Bhopal",
-		detail: "My team won first prize in October 2026 for tackling a real government challenge at Claude Impact Lab, held in collaboration with MPSeDC and the Government of Madhya Pradesh.",
+		detail: "My team won first prize in October 2026 for Saarthi, a cited question-and-answer assistant for the MP Bhumi Vikas Rules, at Claude Impact Lab held in collaboration with MPSeDC and the Government of Madhya Pradesh.",
 		award: true,
+		projectTitle: "Saarthi",
 		eventUrl: "https://luma.com/claude-ozni",
 		coverage: {
 			label: "People’s Update coverage",
@@ -61,7 +62,7 @@ const achievements: readonly Achievement[] = [
 ];
 
 export const profile = {
-	contentUpdatedAt: "2026-11-22",
+	contentUpdatedAt: "2026-12-05",
 	name: "Medhansh Kapoor",
 	tagline: "AI/ML Engineer | Full-Stack Developer",
 	disambiguation:
@@ -125,6 +126,7 @@ export const profile = {
 	experience: [
 		{
 			company: "Boring Consulting Company (BCC)",
+			anchor: "bcc",
 			role: "AI Research & Product Development Intern",
 			// Start: 12 October; completion certified 22 November. The letters do not state an exact end date.
 			period: "Oct 2026 – Nov 2026",
@@ -142,6 +144,7 @@ export const profile = {
 		},
 		{
 			company: "IndiaAI Mission (MeitY)",
+			anchor: "meity",
 			role: "AI/ML Intern",
 			period: "June 2026 – July 2026",
 			description:
@@ -171,6 +174,7 @@ export const profile = {
 		},
 		{
 			company: "ISSA – DRDO",
+			anchor: "drdo",
 			role: "Student Trainee, Ministry of Defence",
 			period: "May 2026 – July 2026",
 			description:
@@ -196,6 +200,7 @@ export const profile = {
 		},
 		{
 			company: "Geminid Systems",
+			anchor: "geminid",
 			role: "Software Development Intern",
 			period: "May 2026 – June 2026",
 			description:
@@ -229,7 +234,7 @@ export const profile = {
 			period: "Nov 2026",
 			lastModified: "2026-11-30",
 			description:
-				"Twig brings website A/B testing to the messaging apps teams already use. From WhatsApp, Slack, Discord, or Twig's web chat, anyone on the team can describe a change, review a preview, approve a Flagsmith test, and ask what the results mean. You can test changes on connected Shopify stores, WordPress sites, or websites linked through Git. I co-built Twig for the WeMakeDevs and Flagsmith Toggle Wars hackathon, working on sign-in, the web app, and the experiment workflow.",
+				"Twig brings website A/B testing to the messaging apps teams already use. From WhatsApp, Slack, Discord, or Twig's web chat, anyone on the team can describe a change, review a preview, approve a Flagsmith test, and ask what the results mean. You can test changes on connected Shopify stores, WordPress sites, or websites linked through Git.",
 			tech: ["Next.js", "FastAPI", "Flagsmith Experimentation"],
 			highlights: [
 				"Experiment workflow: Built the Flagsmith setup and results flow. The team reviews a preview and chooses what to measure before approving the test, then separately approves the rollout.",
@@ -250,6 +255,61 @@ export const profile = {
 					preview: "Prakhar Gupta’s walkthrough of the experiment and the team’s contributions.",
 					url: "https://dev.to/prxmy/we-built-an-ab-testing-agent-you-can-text-and-taught-it-not-to-overclaim-5fk2",
 					publisher: { name: "Prakhar Gupta", type: "Person" },
+				},
+			] as ProjectMention[],
+		},
+		{
+			title: "Saarthi",
+			subtitle: "Cited Q&A over the MP Bhumi Vikas Rules",
+			seoTitle: "Saarthi: Cited Q&A over the MP Bhumi Vikas Rules",
+			period: "Oct 2026",
+			lastModified: "2026-12-05",
+			description:
+				"Saarthi is a cited Q&A assistant over the MP Bhumi Vikas Rules, 2012, built for Bhopal building-permission clerks. It answers in English, Hindi, or Hinglish with the rule number, exact text, and PDF page, and says the rules are silent instead of guessing. I built the retrieval and evaluation core: dense + BM25 hybrid search in Qdrant, a cross-encoder rerank, a calibrated not-found cutoff, and the eval loop that took the sample set to 15/15. It won first prize at Claude Impact Lab Bhopal and ships on web, WhatsApp, Apple Watch, and phone.",
+			tech: [
+				"Qdrant (dense + BM25)",
+				"Cross-encoder rerank",
+				"Cerebras",
+				"Sarvam AI",
+				"Supabase",
+				"SwiftUI / watchOS",
+				"WhatsApp Cloud API",
+				"ElevenLabs",
+			],
+			highlights: [
+				"Retrieval core: Built dense + BM25 hybrid search in Qdrant with reciprocal rank fusion, added a local cross-encoder reranker, and set a not-found cutoff so the assistant replies that the rules appear to be silent instead of guessing. Named-rule questions fetch the rule directly, and only answerable chunks are searched.",
+				"Evaluation: Fixed the failures the evals exposed, taking the sample set from 13/15 to 15/15, the 28-question stress set to 28/28, and Hindi questions from 0/13 to 13/13 answerable after rewriting them into English; checked 14 extracted tables against the PDF.",
+				"Interfaces: Shipped cited answers across the web app, a WhatsApp bot for text and voice notes, an Apple Watch voice app, and an ElevenLabs phone agent. Every citation opens the official English or Hindi rulebook PDF at the cited page.",
+				"Data pipeline: Cleaned 106 rules into 111 records with amendment dates, split them into 431 answerable chunks, and indexed dense and sparse vectors in one Qdrant collection.",
+			],
+			applicationCategory: "GovernmentApplication",
+			award: "First Prize at Claude Impact Lab Bhopal",
+			links: {
+				live: undefined,
+				github: "https://github.com/VertexFold/sarthi",
+				demo: "https://www.youtube.com/shorts/aXNzBXW7eJY",
+			},
+			mentionsSummary:
+				"Saarthi won first prize at Claude Impact Lab Bhopal, held with MPSeDC and the Government of Madhya Pradesh.",
+			mentions: [
+				{
+					title: "People’s Update coverage of the Claude Impact Lab winners",
+					preview:
+						"The article names Medhansh Kapoor in the Bhumi Vikas Sahayak (Saarthi) team and describes the building-permission task the team solved.",
+					url: "https://peoplesupdate.com/claude-impact-lab-winner-bhopal-ai-hackathon-135939",
+					publisher: { name: "People’s Update", type: "Organization" },
+				},
+				{
+					title: "Claude Impact Lab Bhopal event page",
+					preview:
+						"The Claude Impact Lab event where Saarthi won first prize, held with MPSeDC and the Government of Madhya Pradesh.",
+					url: "https://luma.com/claude-ozni",
+				},
+				{
+					title: "Saarthi Apple Watch demo",
+					preview:
+						"Asking Saarthi by voice on an Apple Watch and hearing the cited rule and PDF page.",
+					url: "https://youtu.be/zQ51H6ht0Bo",
 				},
 			] as ProjectMention[],
 		},

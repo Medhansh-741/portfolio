@@ -80,7 +80,7 @@ export function generateLlmsIndex(): string {
 		{
 			label: "Projects",
 			url: "https://medhanshk.me/projects",
-			note: "EcoAudit, JanSamadhan, NyayaAI",
+			note: profile.projects.map((project) => project.title).join(", "),
 		},
 		{
 			label: "Open Source",

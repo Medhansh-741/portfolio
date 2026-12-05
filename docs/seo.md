@@ -36,7 +36,23 @@ For future internships, repeat this checklist and inspect rendered HTML, AI text
 
 Production Lighthouse **mobile** (throttled — the ranking-relevant run): Performance **83**, Accessibility **86**, Best Practices **96**, SEO **100**, **Agentic-browsing 50**. FCP **1.2 s**, **LCP 3.0 s (FAIL)**, Speed Index 4.5 s, TBT **350 ms**, CLS **0**. LCP element is now the **`nyayaai.webp` `<img>`** on the mobile project card (not the `<h1>` anymore).
 
-Production Lighthouse **desktop** (unthrottled — UX only, not used for ranking): Performance 97, Accessibility 83, Best Practices 96, SEO 100, Agentic-browsing 49. LCP 0.8 s, TBT 20 ms, CLS 0.058.
+Production Lighthouse **desktop** (unthrottled - UX only, not used for ranking): Performance 97, Accessibility 83, Best Practices 96, SEO 100, Agentic-browsing 49. LCP 0.8 s, TBT 20 ms, CLS 0.058.
+
+### LCP re-measure - 2026-11-27
+
+Production Lighthouse **mobile** (Lighthouse 12.8.2, simulated throttling, three consecutive runs) after the SEO, Search for Agents and inlined-font changes:
+
+| Run | Performance | FCP | LCP | TBT | CLS |
+|-----|-------------|-----|-----|-----|-----|
+| 1 | 75 | 2.6 s | 5.1 s | 160 ms | 0 |
+| 2 | 66 | 2.5 s | 3.1 s | 1,170 ms | 0 |
+| 3 | 93 | 2.3 s | 2.5 s | 160 ms | 0 |
+
+Median: Performance **75**, FCP **2.5 s**, LCP **3.1 s**, TBT **160 ms**, CLS **0**, total page weight **527 KiB**. The full-category run scored Accessibility **100**, Best Practices **100**, SEO **100**.
+
+**Verdict:** LCP is unchanged in practice (3.0 s -> 3.1 s median). The run-to-run spread of **2.5-5.1 s** is far larger than the +20 KB of HTML added by inlining the LCD font, so that change did not move LCP either way. The **3.0 s LCP failure still stands** and remains the open performance item. The LCP element is now the **`ecoaudit-720.webp`** project image (previously `nyayaai.webp`), and one run hit **1,170 ms TBT**, so hydration cost is unstable as well. Accessibility rose from 86 to 100 and Best Practices from 96 to 100 since the August baseline.
+
+> The 2026-08-22 live checks below are historical: `robots.txt`, `sitemap.xml` and `llms.txt` now all return **200**.
 
 Live checks against `https://medhanshk.me` (curl, 2026-08-22):
 
@@ -64,7 +80,7 @@ The entity is **"Medhansh Kapoor"** — one canonical identity used identically 
 | Page | Primary keyword (entity + intent) | Secondary terms |
 |------|-----------------------------------|-----------------| 
 | `/` | **Medhansh Kapoor** (brand/navigational) | AI/ML engineer India, portfolio |
-| `/projects` | AI/ML projects | JanSamadhan, NyayaAI, RAG, LangGraph, YOLOv8 |
+| `/projects` | AI/ML projects | Saarthi, Twig, JanSamadhan, NyayaAI, RAG, LangGraph, YOLOv8 |
 | `/experience` | AI/ML engineer experience | IndiaAI Mission MeitY, ISSA DRDO, software engineering intern |
 | `/about` | about Medhansh Kapoor | AI engineer Jaipur, achievements, education |
 

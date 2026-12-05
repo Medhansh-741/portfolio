@@ -251,6 +251,8 @@ export function getProjectsCollectionSchema() {
 								description: proj.description,
 								applicationCategory: proj.applicationCategory ?? "AI / Machine Learning Application",
 								operatingSystem: "Web",
+								keywords: proj.tech,
+								...("award" in proj && proj.award ? { award: proj.award } : {}),
 								url: proj.links.live,
 								image: `${SITE_URL}/og/${projSlug}-v2.png`,
 								sameAs: [proj.links.github, proj.links.demo].filter(Boolean),
@@ -258,6 +260,11 @@ export function getProjectsCollectionSchema() {
 								[proj.collaborative ? "contributor" : "author"]: {
 									"@id": PERSON_ID,
 								},
+								...(!proj.collaborative && {
+									creator: {
+										"@id": PERSON_ID,
+									},
+								}),
 							},
 						};
 					}),
@@ -312,7 +319,7 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 				url: pageUrl,
 				name: project.seoTitle,
 				dateModified: project.lastModified,
-				author: project.caseStudy ? { "@id": PERSON_ID } : undefined,
+				author: project.caseStudy || !project.collaborative ? { "@id": PERSON_ID } : undefined,
 				description: project.description,
 				primaryImageOfPage: {
 					"@type": "ImageObject",
@@ -330,6 +337,8 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 					description: project.description,
 					applicationCategory: project.applicationCategory ?? "AI / Machine Learning Application",
 					operatingSystem: "Web",
+					keywords: project.tech,
+					...("award" in project && project.award ? { award: project.award } : {}),
 					url: project.links.live,
 					image: ogImageUrl,
 					sameAs: [project.links.github, project.links.demo].filter(Boolean),
@@ -337,6 +346,11 @@ export function getSingleProjectSchema(project: Project, slug: string) {
 					[project.collaborative ? "contributor" : "author"]: {
 						"@id": PERSON_ID,
 					},
+					...(!project.collaborative && {
+						creator: {
+							"@id": PERSON_ID,
+						},
+					}),
 					...(!project.caseStudy && {
 						offers: {
 							"@type": "Offer",

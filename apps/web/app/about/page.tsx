@@ -75,8 +75,13 @@ function AchievementCard({ achievement, first }: { achievement: Achievement; fir
 			<h3 className="m-0 text-[1rem] leading-[1.25]">{title}</h3>
 			{detail && <p>{detail}</p>}
 			{carousel ? <Gallery label={title} count={images.length}>{photos}</Gallery> : photos}
-			{(certificate || mentions.length > 0) && (
+			{(project || certificate || mentions.length > 0) && (
 				<div className="flex flex-wrap items-center gap-x-3">
+					{project && (
+						<a className={textLink} href={`/projects/${getProjectSlug(project.title)}`}>
+							View {project.title}
+						</a>
+					)}
 					{certificate && (
 						<a className={textLink} href={certificate} aria-label={`View certificate for ${title} (PDF)`}>
 							View certificate

@@ -30,7 +30,7 @@ export function ProjectCard({ project, detailed = false, lazyDemo }: { project: 
 			<Demo project={project} loading={lazyDemo ? "lazy" : undefined} />
 			<p>
 				{project.description}
-				{detailed && project.caseStudy && (
+				{detailed && project.caseStudy && project.links.live && (
 					<>
 						{" "}
 						<a className="underline hover:bg-hover" href={project.links.live}>Official {project.title} project page</a>

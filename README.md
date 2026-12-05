@@ -82,8 +82,13 @@ I build by jumping in headfirst. Every project is an excuse to explore a stack I
 
 ---
 
+## Selected Projects
+
+* **Saarthi — First Prize, Claude Impact Lab Bhopal (Oct 2026):** A cited question-and-answer assistant for the MP Bhumi Vikas Rules, 2012, built for building-permission clerks at the Bhopal Municipal Corporation counter. It answers in English, Hindi, or Hinglish with the rule number, exact rule text, and PDF page, and says the rules are silent instead of guessing. I built the retrieval and evaluation core: dense + BM25 hybrid search in Qdrant, reciprocal rank fusion, a cross-encoder rerank, and a not-found cutoff. It ships on the web, WhatsApp, an Apple Watch app, and a phone agent. [Code](https://github.com/VertexFold/sarthi) · [Phone demo](https://www.youtube.com/shorts/aXNzBXW7eJY) · [Watch demo](https://youtu.be/zQ51H6ht0Bo)
+
 ## Achievements & Recognition
 
+* **Claude Impact Lab Bhopal — First Prize:** Won first prize in October 2026 for Saarthi, a cited Q&A assistant over the MP Bhumi Vikas Rules, at an event held with MPSeDC and the Government of Madhya Pradesh.
 * **India Innovates '26 — Winner:** Winner in Digital Democracy track; presented live before senior policy leaders at Bharat Mandapam; project forwarded to central ministries.
 * **Prayatna 3.0 Hackathon — Finalist:** Built multi-agent legal AI backend during a 36-hour sprint.
 
