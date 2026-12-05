@@ -1,6 +1,11 @@
 {
 	"redirects": [
 		{
+			"source": "/oss",
+			"destination": "/open-source",
+			"permanent": true
+		},
+		{
 			"source": "/resume",
 			"destination": "/resume.pdf",
 			"permanent": true

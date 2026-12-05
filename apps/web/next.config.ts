@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
 				permanent: true,
 			},
 			{
+				source: "/oss",
+				destination: "/open-source",
+				permanent: true,
+			},
+			{
 				source: "/resume",
 				destination: "/resume.pdf",
 				permanent: true,
