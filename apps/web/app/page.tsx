@@ -11,17 +11,12 @@ import { formatPullDate, responsiveImage } from "@/lib/images";
 import { Deck, type DeckCard } from "@/components/home/deck";
 import { Contributions } from "@/components/home/contributions";
 
+// Mirrors the Skills section of resume2/resume4.tex, so the page and the résumé say the same thing.
 const skillGroups = [
-	["Languages", ["Python", "TypeScript", "JavaScript", "SQL", "C/C++"]],
-	["Applied AI", ["Multi-agent workflows (LangGraph, tool calling)", "RAG (LangChain, LlamaIndex)", "Hybrid search, reranking & retrieval evaluation"]],
-	["Machine Learning", ["PyTorch", "Computer vision (YOLOv8, OpenCV)", "ONNX inference", "Sentence Transformers"]],
-	["Frontend", ["React", "Next.js", "HTML/CSS", "Tailwind CSS"]],
-	["Backend", ["FastAPI", "Node.js", "REST APIs", "WebSockets", "Celery", "Pydantic"]],
-	["Databases", ["PostgreSQL", "Supabase", "Redis", "SQLite", "Qdrant (vector search)", "Neo4j (graph)"]],
-	["Deployment", ["Docker / Podman", "Linux (RHEL, Ubuntu)", "Git", "GitHub Actions (CI/CD)"]],
-	["Cloud", ["Google Cloud (Cloud Run)", "AWS (S3, Lambda)", "Vercel"]],
-	["Data & Geospatial", ["ETL pipelines", "PostGIS", "GDAL", "GeoServer", "Martin Tile Server", "OpenLayers"]],
-	["Testing & Performance", ["Playwright", "Lighthouse", "Python CPU and memory profiling", "SQL query-plan analysis"]],
+	["Languages", "Python, TypeScript, JavaScript, SQL, C++, Go, Kotlin"],
+	["Full-Stack", "React, Next.js, FastAPI, Node.js, PostgreSQL/PostGIS, Redis, Celery, WebSockets, Supabase"],
+	["AI/ML", "PyTorch, YOLOv8, OpenCV, ONNX, RAG, BM25 + dense retrieval, reranking, retrieval eval, LangGraph, tool calling, Sentence Transformers, Qdrant, Neo4j"],
+	["Infra", "Docker, AWS Lambda, S3, DynamoDB, API Gateway, EventBridge, GCP Cloud Run, Linux, Playwright"],
 ] as const;
 
 const contacts: [string, string, IconName][] = [
@@ -33,16 +28,16 @@ const contacts: [string, string, IconName][] = [
 	["Book a call", profile.cal, "calendar"],
 ];
 
-function SkillList({ groups, className = "grid" }: { groups: ReadonlyArray<readonly [string, readonly string[]]>; className?: string }) {
+// Résumé-style run-in lines: a bold label, then the items flowing across the full width (no label column).
+function SkillList({ groups }: { groups: ReadonlyArray<readonly [string, string]> }) {
 	return (
-		<dl className={`gap-[0.48rem] text-[0.8125rem] ${className}`}>
+		<div className="grid gap-[0.4rem] text-[0.8125rem] [overflow-wrap:anywhere]">
 			{groups.map(([label, skills]) => (
-				<div key={label} className="grid grid-cols-[minmax(6rem,27%)_minmax(0,1fr)] gap-[0.55rem] max-[19rem]:grid-cols-[minmax(0,1fr)] max-[19rem]:gap-0">
-					<dt className="font-[680] [overflow-wrap:anywhere]">{label}</dt>
-					<dd className="[overflow-wrap:anywhere]">{skills.join(" · ")}</dd>
-				</div>
+				<p key={label} className="m-0">
+					<strong className="font-[680]">{label}:</strong> {skills}
+				</p>
 			))}
-		</dl>
+		</div>
 	);
 }
 
@@ -210,28 +205,29 @@ export default async function Home() {
 					<p className="text-[0.9375rem] font-[570] text-balance">{profile.tagline}</p>
 					<ul
 						aria-label="Contact and profiles"
-						className="m-0 flex list-none justify-start gap-[clamp(0.625rem,calc((100cqi_-_17.5rem)/6),0.95rem)] p-0 text-[0.875rem] whitespace-nowrap @max-[21rem]:grid @max-[21rem]:auto-cols-[minmax(0,1fr)] @max-[21rem]:grid-flow-col @max-[21rem]:gap-0"
+						className="m-0 flex list-none justify-start gap-[clamp(0.625rem,calc((100cqi_-_17.5rem)/6),0.95rem)] p-0 text-[0.875rem] whitespace-nowrap @max-[21rem]:grid @max-[21rem]:auto-cols-auto @max-[21rem]:grid-flow-col @max-[21rem]:justify-between @max-[21rem]:gap-0"
 					>
-						{contacts.map(([label, href, symbol]) => (
-							<li key={label}>
-								<a href={href} aria-label={label} className="inline-flex min-h-tap items-center @max-[21rem]:w-full @max-[21rem]:justify-center">
-									<span className="@max-[21rem]:hidden">{label}</span>
-									<Icon name={symbol} className="hidden @max-[21rem]:block @max-[21rem]:h-[1.125rem] @max-[21rem]:w-[min(100%,1.125rem)]" />
-								</a>
-							</li>
-						))}
+						{contacts.map(([label, href, symbol]) =>
+							// The résumé keeps its word at every width, styled like the other text links.
+							symbol === "resume" ? (
+								<li key={label}>
+									<a href={href} className="inline-flex min-h-tap items-center leading-none whitespace-nowrap underline underline-offset-[0.2em] relative top-[-1px]">
+										{label}
+									</a>
+								</li>
+							) : (
+								<li key={label}>
+									<a href={href} aria-label={label} className="inline-flex min-h-tap items-center @max-[21rem]:w-full @max-[21rem]:justify-center">
+										<span className="@max-[21rem]:hidden">{label}</span>
+										<Icon name={symbol} className="hidden @max-[21rem]:block @max-[21rem]:h-[1.125rem] @max-[21rem]:w-[min(100%,1.125rem)]" />
+									</a>
+								</li>
+							),
+						)}
 					</ul>
 				</section>
 				<section aria-label="Technical skills" className="border-y border-line py-[0.65rem]">
-					<SkillList groups={skillGroups.slice(0, 2)} />
-					<details data-more-skills className="group grid">
-						<summary className="order-1 inline-flex min-h-tap list-none items-center gap-1 justify-self-start text-[0.8125rem] underline underline-offset-[0.2em]">
-							<span className="group-open:hidden">Show all skills</span>
-							<span className="hidden group-open:inline">Show fewer skills</span>
-							<Icon name="chevron" className="size-[0.9rem] group-open:rotate-180" />
-						</summary>
-						<SkillList groups={skillGroups.slice(2)} className="mt-[0.48rem] hidden group-open:grid" />
-					</details>
+					<SkillList groups={skillGroups} />
 				</section>
 				<Deck cards={[...projectCards, ...experienceCards, ...achievementCards, openSourceCard(openSource)]} />
 				<Contributions graph={contributions} github={profile.github} />
