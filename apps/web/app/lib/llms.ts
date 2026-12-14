@@ -4,6 +4,10 @@ import {
 	profile,
 	projectsUpdatedAt,
 } from "@portfolio/data";
+import { UPSTREAM } from "./open-source";
+
+const UPSTREAM_ORGS = Array.from(new Set(UPSTREAM.map(({ org }) => org)));
+const upstreamOrgList = `${UPSTREAM_ORGS.slice(0, -1).join(", ")} and ${UPSTREAM_ORGS.at(-1)}`;
 
 export function generateDynamicFaqs(): { question: string; answer: string }[] {
 	const allSkills = Object.values(profile.skills).flat();
@@ -85,7 +89,7 @@ export function generateLlmsIndex(): string {
 		{
 			label: "Open Source",
 			url: "https://medhanshk.me/open-source",
-			note: "merged and in-review pull requests",
+			note: `merged and in-review pull requests to ${upstreamOrgList}`,
 		},
 		{
 			label: "Resume",
@@ -237,7 +241,19 @@ export function generateLlmsText(): string {
 		sections.push(``);
 	}
 
-	// 9. Engineering Experience (Internships)
+	// 9. Open-Source Contributions (upstream repos only)
+	sections.push(`## Open-Source Contributions\n`);
+	sections.push(
+		`Merged and in-review pull requests to upstream community projects: ${upstreamOrgList}. Live pull-request detail is at https://medhanshk.me/open-source\n`,
+	);
+	for (const { repo, project, org, about } of UPSTREAM) {
+		sections.push(`### ${project} — ${org}`);
+		sections.push(`${about}`);
+		sections.push(`- Repository: https://github.com/${repo}`);
+	}
+	sections.push(``);
+
+	// 10. Engineering Experience (Internships)
 	sections.push(`## Engineering Experience (Internships)\n`);
 	for (const exp of profile.experience) {
 		sections.push(`### ${exp.role} — ${exp.company} (${exp.period})`);
@@ -256,7 +272,7 @@ export function generateLlmsText(): string {
 		sections.push(``);
 	}
 
-	// 10. Achievements & Recognition
+	// 11. Achievements & Recognition
 	sections.push(`## Achievements & Recognition\n`);
 	for (const ach of profile.achievements) {
 		sections.push(`### ${ach.title}`);
@@ -278,7 +294,7 @@ export function generateLlmsText(): string {
 		sections.push(``);
 	}
 
-	// 11. Education
+	// 12. Education
 	sections.push(`## Education\n`);
 	for (const edu of profile.education) {
 		sections.push(`### ${edu.institution}`);

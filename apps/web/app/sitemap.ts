@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 	const staticRouteUrls: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
 		url: route.path.startsWith("http") ? route.path : `${baseUrl}${route.path}`,
-		lastModified: route.path === "/projects" ? projectsUpdatedAt : lastModified,
+		lastModified: route.lastModified ?? (route.path === "/projects" ? projectsUpdatedAt : lastModified),
 	}));
 
 	const projectUrls: MetadataRoute.Sitemap = profile.projects.map((p) => ({

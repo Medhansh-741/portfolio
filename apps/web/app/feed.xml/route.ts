@@ -49,7 +49,7 @@ export async function GET() {
 					? route.path
 					: `${BASE_URL}${route.path}`,
 				description: route.description,
-				lastModified: route.path === "/projects" ? projectsUpdatedAt : undefined,
+				lastModified: route.lastModified ?? (route.path === "/projects" ? projectsUpdatedAt : undefined),
 				guid: route.path.startsWith("http")
 					? route.path
 					: `${BASE_URL}${route.path}`,

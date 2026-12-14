@@ -11,6 +11,21 @@ Every item carries a status — **DONE** / **PARTIAL** / **MISSING** / **FAIL** 
 
 ---
 
+## Open-source content refresh — 14 December 2026
+
+Meshery joins the upstream list after the first Meshery pull requests: `meshery/meshkit` (MeshKit) and `meshery-extensions/meshery-mcp-server` (Meshery MCP Server). Both are organization-owned repos with no push access, so they pass the upstream rule.
+
+- [x] `UPSTREAM` entries with hand-written `about` lines: `apps/web/app/lib/open-source.ts`.
+- [x] `/open-source` visible org list and per-repo org labels: `apps/web/app/open-source/page.tsx`.
+- [x] `CollectionPage` + `ItemList` (`SoftwareSourceCode`, contributor → `#person`) + `BreadcrumbList` JSON-LD: `getOpenSourceCollectionSchema` in `apps/web/app/lib/jsonld.tsx`.
+- [x] Route description naming all six orgs (also used by site navigation, breadcrumbs and meta description): `packages/data/profile.ts`.
+- [x] `/llms.txt` page note and a new `/llms-full.txt` "Open-Source Contributions" section, both derived from `UPSTREAM`.
+- [x] `/open-source` route `lastModified` (`2026-12-14`) propagated to `sitemap.xml` and `feed.xml` without re-dating unchanged routes.
+- [x] Homepage "Open Source" deck tab picks the org up automatically; deck height unchanged.
+- [ ] Commit, deploy, and request indexing after localhost approval.
+
+---
+
 ## Internship content refresh — 22 November 2026
 
 BCC was added from the offer dated 12 October 2026 and completion letter dated 22 November 2026. The public timeline uses October–November 2026; the completion letter does not specify an exact last working day. Only confirmed contributions are described as completed. Planned offer milestones and an unverified technology stack are not listed as delivered work.
@@ -381,7 +396,7 @@ Your GitHub profile is a high-DA page that Google indexes well. It's one of the 
 | # | Fix | Status | Evidence / where |
 |---|-----|--------|------------------|
 | 9D.2 | **Submit projects to directories**: DevPost (for hackathon projects), Product Hunt (for tools), Hacker News Show HN | **MISSING** | Not submitted anywhere |
-| 9D.3 | **Open-source contributions**: PRs to notable repos get you mentioned in changelogs/contributor lists = backlinks + entity mentions | **MISSING** | No notable contributions tracked |
+| 9D.3 | **Open-source contributions**: PRs to notable repos get you mentioned in changelogs/contributor lists = backlinks + entity mentions | **DONE** | `/open-source` tracks merged and in-review PRs to Wikimedia Commons, Hiero, OWASP, Sugar Labs, Kubescape and Meshery |
 
 ### 9E — Backlink recovery & outreach (self-serve)
 

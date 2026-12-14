@@ -7,6 +7,16 @@ Only two things are manual, both in `app/lib/open-source.ts`:
 1. **`UPSTREAM`**: which repos count. Add new upstream projects here.
 2. **`about` per repo** (and optional **`NOTES`** per PR): one line each, written by hand.
 
+Everything surfaced from `UPSTREAM` follows automatically: the
+`/open-source` lede and per-repo org labels, the `CollectionPage`/`ItemList`
+JSON-LD, `/llms.txt`, `/llms-full.txt`, the homepage org list, and the
+sitemap/RSS dates (via the `/open-source` route `lastModified`).
+
+Still hand-edited when a new **org** (not just a repo) is added: the
+`/open-source` route `description` in `packages/data/profile.ts`, which names
+the orgs for site navigation, breadcrumbs and the page meta description. Add
+the org there and bump that route's `lastModified`.
+
 ## Steps
 
 1. List repos where he has PRs but which aren't in `UPSTREAM` yet:

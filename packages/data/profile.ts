@@ -463,6 +463,8 @@ export interface NavRoute {
 	name: string;
 	path: string;
 	description: string;
+	/** Set only when this route's own content changed; other routes inherit profile.contentUpdatedAt. */
+	lastModified?: string;
 }
 
 /**
@@ -485,7 +487,8 @@ export const staticRoutes: NavRoute[] = [
 		name: "Open Source",
 		path: "/open-source",
 		description:
-			"Medhansh Kapoor’s merged and in-review pull requests to upstream projects including Wikimedia Commons, OWASP, Hiero and Sugar Labs.",
+			"Medhansh Kapoor’s merged and in-review pull requests to upstream projects including Wikimedia Commons, OWASP, Hiero, Sugar Labs, Kubescape and Meshery.",
+		lastModified: "2026-12-14",
 	},
 	{
 		name: "About",

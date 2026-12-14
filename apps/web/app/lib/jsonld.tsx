@@ -276,6 +276,67 @@ export function getProjectsCollectionSchema() {
 }
 
 /**
+ * Generates CollectionPage + ItemList for upstream open-source contributions with BreadcrumbList.
+ * Each repository is a SoftwareSourceCode node credited to the canonical Person entity.
+ */
+export function getOpenSourceCollectionSchema(
+	projects: {
+		repo: string;
+		project: string;
+		org: string;
+		about: string;
+		url: string;
+		merged: number;
+		open: number;
+	}[] = []
+) {
+	const pageUrl = `${SITE_URL}/open-source`;
+	const route = staticRoutes.find((item) => item.path === "/open-source");
+
+	return {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "CollectionPage",
+				"@id": `${pageUrl}/#collection`,
+				url: pageUrl,
+				name: `Open Source — ${profile.name}`,
+				dateModified: route?.lastModified ?? profile.contentUpdatedAt,
+				description:
+					route?.description ??
+					`Open-source contributions by ${profile.name} to upstream community projects.`,
+				isPartOf: {
+					"@id": WEBSITE_ID,
+				},
+				mainEntity: {
+					"@type": "ItemList",
+					itemListElement: projects.map((project, index) => ({
+						"@type": "ListItem",
+						position: index + 1,
+						item: {
+							"@type": "SoftwareSourceCode",
+							"@id": `${project.url}#source`,
+							name: project.project,
+							description: project.about,
+							codeRepository: project.url,
+							sourceOrganization: {
+								"@type": "Organization",
+								name: project.org,
+								url: `https://github.com/${project.repo.split("/")[0]}`,
+							},
+							contributor: {
+								"@id": PERSON_ID,
+							},
+						},
+					})),
+				},
+			},
+			getBreadcrumbSchema([{ name: "Open Source", path: "/open-source" }]),
+		],
+	};
+}
+
+/**
  * Generates WebPage schema for /experience linking to the canonical Person and BreadcrumbList.
  */
 export function getExperiencePageSchema() {

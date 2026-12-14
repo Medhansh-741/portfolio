@@ -14,6 +14,8 @@ export const UPSTREAM = [
 	{ repo: "sugarlabs/musicblocks-v4", project: "Music Blocks v4", org: "Sugar Labs", about: "Rewrite of Music Blocks, a visual language for learning music and coding." },
 	{ repo: "kubescape/kubescape", project: "Kubescape", org: "Kubescape", about: "Open-source Kubernetes security platform for IDEs, CI/CD pipelines, and clusters." },
 	{ repo: "kubescape/opa-utils", project: "OPA Utils", org: "Kubescape", about: "Shared OPA and Rego utilities used by the Kubescape scanners." },
+	{ repo: "meshery/meshkit", project: "MeshKit", org: "Meshery", about: "Common Go framework that Meshery's cloud-native components are built on." },
+	{ repo: "meshery-extensions/meshery-mcp-server", project: "Meshery MCP Server", org: "Meshery", about: "MCP server that helps build and validate Meshery designs." },
 ] as const;
 
 // Optional one-line notes, keyed "owner/repo#number". Live data can't say why a PR mattered.

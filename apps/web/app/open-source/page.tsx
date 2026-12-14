@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getOpenSourceStats, type OpenSourceStats, type Pull, type UpstreamProject } from "@/app/lib/open-source";
+import { getOpenSourceStats, UPSTREAM, type OpenSourceStats, type Pull, type UpstreamProject } from "@/app/lib/open-source";
+import { JsonLd, getOpenSourceCollectionSchema } from "@/app/lib/jsonld";
 import { Icon } from "@/components/icon";
 import { LcdNumber, PrIcon } from "@/components/pr";
 import { Shell } from "@/components/shell";
@@ -29,6 +30,9 @@ const STATE_LABEL: Record<Pull["state"], string> = { merged: "Merged", open: "Op
 const n = (value: number) => value.toLocaleString("en-US");
 const lede = "mb-4 text-[0.9375rem] text-muted";
 const meta = "text-[0.8125rem] text-muted";
+// Every org stays in the visible copy so the page names what it links to, not just repo names.
+const ORGS = Array.from(new Set(UPSTREAM.map(({ org }) => org)));
+const ORG_LIST = `${ORGS.slice(0, -1).join(", ")} and ${ORGS.at(-1)}`;
 
 function Totals({ stats }: { stats: OpenSourceStats }) {
 	const states = [
@@ -82,7 +86,7 @@ function Repo({ p }: { p: UpstreamProject }) {
 				<span className="grid min-w-0 gap-[0.2rem]">
 					<strong className="truncate text-[0.9375rem]">{p.project}</strong>
 					<span className="text-[0.8125rem] leading-[1.4] text-ink">{p.about}</span>
-					<span className={meta}>★ {n(p.stars)}</span>
+					<span className={meta}>{p.org} · ★ {n(p.stars)}</span>
 				</span>
 				<span className="text-end text-muted tabular-nums">{p.pulls.length}</span>
 				<Icon
@@ -117,8 +121,11 @@ export default async function OpenSourcePage() {
 	const stats = await getOpenSourceStats();
 	return (
 		<Shell page="open-source">
+			{stats && stats.projects.length > 0 && <JsonLd data={getOpenSourceCollectionSchema(stats.projects)} />}
 			<h1 className="mb-4">Open Source</h1>
-			<p className={lede}>Pull requests to upstream community projects. Team and hackathon repos are not counted.</p>
+			<p className={lede}>
+				Pull requests to upstream community projects including {ORG_LIST}. Team and hackathon repos are not counted.
+			</p>
 			{stats && stats.projects.length > 0 ? (
 				<>
 					<Totals stats={stats} />
